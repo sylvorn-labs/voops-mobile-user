@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/color.dart';
+import '../providers/app_state.dart';
 import '../screens/account_profile_screen.dart';
 import '../screens/categories_screen.dart';
 import '../screens/members_screen.dart';
@@ -22,9 +23,13 @@ class DashboardDrawer extends StatelessWidget {
       width: MediaQuery.of(context).size.width * 0.78,
       backgroundColor: Colors.white,
       child: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
             // DRAWER HEADER
             Padding(
               padding: const EdgeInsets.all(20),
@@ -127,6 +132,21 @@ class DashboardDrawer extends StatelessWidget {
               onTap: () => _openPage(context, const AccountProfileScreen()),
             ),
 
+            ListTile(
+              leading: const Icon(
+                Icons.logout,
+                color: BrandColor.brand11,
+              ),
+              title: const Text(
+                'Sign Out',
+                style: TextStyle(color: BrandColor.brand11),
+              ),
+              onTap: () async {
+                Navigator.pop(context);
+                await AppScope.read(context).signOut();
+              },
+            ),
+
             const Spacer(),
 
             const Divider(),
@@ -139,6 +159,9 @@ class DashboardDrawer extends StatelessWidget {
                   fontSize: 12,
                   color: Colors.grey.shade600,
                 ),
+              ),
+            ),
+                ],
               ),
             ),
           ],

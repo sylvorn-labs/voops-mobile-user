@@ -22,7 +22,7 @@ class ProjectFilterSheet extends StatefulWidget {
 }
 
 class _ProjectFilterSheetState extends State<ProjectFilterSheet> {
-  final List<String> statusList = ['All', 'Active', 'Completed', 'On Hold'];
+  final List<String> statusList = ['All', 'Active', 'Closed', 'Archived'];
   final List<String> archiveList = ['All', 'Active', 'Archived'];
 
   late DateTimeRange? dateRange;
@@ -99,7 +99,7 @@ class _ProjectFilterSheetState extends State<ProjectFilterSheet> {
   Widget build(BuildContext context) {
     return SafeArea(
       top: false,
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,

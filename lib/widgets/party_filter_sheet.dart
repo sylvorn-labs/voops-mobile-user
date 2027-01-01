@@ -24,10 +24,8 @@ class PartyFilterSheet extends StatefulWidget {
 class _PartyFilterSheetState extends State<PartyFilterSheet> {
   static const List<String> typeList = [
     'All',
-    'Customer',
-    'Vendor / Supplier',
-    'Employee',
-    'Other',
+    'Person',
+    'Company',
   ];
 
   static const List<String> archiveList = ['All', 'Active', 'Archived'];
@@ -106,7 +104,7 @@ class _PartyFilterSheetState extends State<PartyFilterSheet> {
   Widget build(BuildContext context) {
     return SafeArea(
       top: false,
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
